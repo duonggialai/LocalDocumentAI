@@ -1,0 +1,11 @@
+# Runtime dependencies for a fresh checkout (CPU PyTorch by default).
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9
+pymupdf>=1.24,<3
+chromadb>=1.0,<2
+sentence-transformers>=3,<6
+ollama>=0.4,<1
+# Test dependencies (FastAPI TestClient uses httpx).
+pytest>=8,<9
+httpx>=0.28,<1

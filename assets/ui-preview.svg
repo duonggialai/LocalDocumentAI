@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa giao diện Local Document AI</title>
+  <desc id="desc">Thanh bên chọn PDF, câu hỏi và câu trả lời có nguồn cùng số trang. Nội dung chỉ là ví dụ minh họa.</desc>
+  <defs>
+    <linearGradient id="sidebar" y2="1"><stop stop-color="#14213a"/><stop offset="1" stop-color="#0e172a"/></linearGradient>
+    <linearGradient id="bubble" x2="1" y2="1"><stop stop-color="#315fe8"/><stop offset="1" stop-color="#5d74d9"/></linearGradient>
+    <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#eaf0fc}.brand{font-weight:700;font-size:17px}.label{font-size:14px}.muted{font-size:12px;fill:#94a8ca}.tiny{font-size:11px;fill:#8eabd4}</style>
+  </defs>
+  <rect width="1000" height="560" rx="20" fill="#0b1220"/>
+  <rect width="248" height="560" rx="20" fill="url(#sidebar)"/><rect x="228" width="20" height="560" fill="url(#sidebar)"/>
+  <rect x="18" y="25" width="36" height="36" rx="10" fill="#4b70e9"/><text x="36" y="49" text-anchor="middle" font-size="21">✦</text>
+  <text x="65" y="47" class="brand">Local Document AI</text><text x="19" y="101" class="muted">TÀI LIỆU</text>
+  <rect x="18" y="121" width="212" height="43" rx="10" fill="#3867e8"/><text x="34" y="148" class="label">＋  Tải PDF</text>
+  <rect x="13" y="184" width="222" height="57" rx="10" fill="#263d68" stroke="#5578b8"/><text x="30" y="209" class="label">▣  Tai-lieu-mau.pdf</text><text x="61" y="228" class="tiny">32 trang</text>
+  <rect x="13" y="247" width="222" height="57" rx="10" fill="#17253e"/><text x="30" y="272" class="label">▣  Ghi-chu-hoc-tap.pdf</text><text x="61" y="291" class="tiny">14 trang</text>
+  <rect x="248" width="752" height="67" fill="#101a2e"/><text x="284" y="43" class="brand">Tai-lieu-mau.pdf</text>
+  <rect x="554" y="113" width="405" height="55" rx="15" fill="url(#bubble)"/><text x="571" y="145" class="label">Tài liệu giải thích RAG như thế nào?</text>
+  <rect x="284" y="206" width="20" height="20" rx="6" fill="#685fe0"/><text x="314" y="222" class="muted">Local AI</text>
+  <text x="284" y="258" class="label">Theo tài liệu, hệ thống truy xuất các đoạn liên quan trước</text>
+  <text x="284" y="291" class="label">khi tạo câu trả lời [1]. Nhờ vậy câu trả lời có thể được</text>
+  <text x="284" y="324" class="label">đối chiếu với văn bản gốc [2].</text>
+  <line x1="284" x2="930" y1="410" y2="410" stroke="#2c3c59"/>
+  <text x="284" y="437" class="muted">▸  Nguồn tài liệu (2)</text>
+  <rect x="279" y="483" width="680" height="55" rx="12" fill="#1a2b49" stroke="#3c567c"/>
+  <text x="299" y="516" class="muted">Tự động  ▾</text><line x1="404" x2="404" y1="495" y2="527" stroke="#3a5276"/>
+  <text x="420" y="516" class="label">Nhập câu hỏi về tài liệu...</text><rect x="910" y="492" width="38" height="37" rx="9" fill="#3868e4"/><text x="929" y="516" text-anchor="middle" class="label">➤</text>
+</svg>
