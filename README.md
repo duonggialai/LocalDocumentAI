@@ -2,9 +2,9 @@
 
 Chat với PDF trên máy cá nhân bằng React, FastAPI, ChromaDB và Qwen2.5 qua Ollama. Ứng dụng trả lời câu hỏi từ tài liệu, hiển thị trang nguồn và chọn cách xử lý phù hợp với câu hỏi về mục lục hoặc toàn bộ tài liệu.
 
-![Sơ đồ kiến trúc Local Document AI](assets/architecture.svg)
-
 ![Minh họa giao diện với tài liệu mẫu](assets/ui-preview.svg)
+
+![Sơ đồ kiến trúc Local Document AI](assets/architecture.svg)
 
 ## Tính năng
 
@@ -24,7 +24,14 @@ Chat với PDF trên máy cá nhân bằng React, FastAPI, ChromaDB và Qwen2.5 
 
 ## Cài và chạy
 
-Mở PowerShell ở thư mục gốc của repo. Tải Qwen một lần:
+Clone repo và mở PowerShell ở thư mục gốc:
+
+```powershell
+git clone https://github.com/duonggialai/LocalDocumentAI.git
+cd LocalDocumentAI
+```
+
+Tải Qwen một lần:
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -81,26 +88,24 @@ Tests tự động kiểm tra API, router, citation và cache bằng mock; chún
 
 ## Dữ liệu, quyền riêng tư và giới hạn
 
-`data/raw/` chứa PDF, `data/chroma_e5_small/` chứa vector index, `data/chat_history.sqlite3` chứa lịch sử và tóm tắt chương. `.gitignore` bỏ qua nội dung `data/`, môi trường `.venv`, `node_modules`, build output và file `.env`. Trước lần push đầu, kiểm tra danh sách file đã stage bằng `git diff --cached --name-only`.
+`data/raw/` chứa PDF, `data/chroma_e5_small/` chứa vector index, `data/chat_history.sqlite3` chứa lịch sử và tóm tắt chương. `.gitignore` bỏ qua nội dung `data/` (trừ `.gitkeep`), môi trường `.venv`, `node_modules`, build output và file `.env`. Kiểm tra danh sách file đã stage bằng `git diff --cached --name-only` trước mỗi commit.
 
 Ứng dụng dành cho **một người dùng trên máy cá nhân** và bind ở `127.0.0.1`; chưa có tài khoản/HTTPS. Chỉ hỗ trợ PDF có text; PDF scan, bảng/hình phức tạp chưa được OCR/xử lý đầy đủ. Job index nằm trong bộ nhớ nên có thể mất nếu backend tắt giữa chừng; tải lại PDF để làm lại. Chat chưa dùng lịch sử làm ngữ cảnh đa lượt.
 
 ## Giấy phép
 
-Repo hiện chưa có file `LICENSE`. Nếu định công khai mã nguồn để người khác sử dụng hoặc đóng góp, hãy chọn và thêm giấy phép trước khi push public. Không đưa PDF cá nhân hoặc lịch sử chat vào commit.
+Repo hiện chưa có file `LICENSE`. Chủ repo có thể chọn và thêm giấy phép phù hợp nếu muốn người khác sử dụng hoặc đóng góp. Không đưa PDF cá nhân hoặc lịch sử chat vào commit.
 
-## Chuẩn bị push lên Git
+## Cập nhật repo trên GitHub
 
-Thư mục này hiện chưa được khởi tạo Git và chưa có remote. Sau khi chọn giấy phép nếu cần, chạy ở thư mục gốc:
+Repo đã có remote `origin` là [duonggialai/LocalDocumentAI](https://github.com/duonggialai/LocalDocumentAI) và nhánh chính `main`. Sau khi sửa mã nguồn, chạy ở thư mục gốc:
 
 ```powershell
-git init
-git add .
+git status --short
+git add README.md backend/README.md frontend/README.md
 git diff --cached --name-only
-git commit -m "Initial Local Document AI"
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-git push -u origin main
+git commit -m "Update documentation"
+git push origin main
 ```
 
-Ở bước kiểm tra file đã stage, xác nhận không có nội dung `data/` ngoài `.gitkeep`, `.venv/`, `node_modules/`, `.env` hay PDF riêng. Thay `USERNAME/REPOSITORY` bằng tài khoản và tên repo thực của bạn; không chạy nguyên placeholder.
+Ví dụ trên chỉ stage ba README; nếu sửa file khác, thêm đúng file đó vào lệnh `git add`. Trước khi commit, xác nhận không có nội dung `data/` ngoài `.gitkeep`, `.venv/`, `node_modules/`, `.env` hay PDF riêng.

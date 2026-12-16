@@ -31,11 +31,11 @@ API docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 | `/api/chat` | POST | Route câu hỏi và trả câu trả lời. |
 | `/api/history/{id}` | GET, DELETE | Xem/xóa lịch sử của một tài liệu. |
 
-Ví dụ chat theo PDF (thay ID bằng `id` từ `GET /api/documents`):
+Ví dụ chat theo PDF (thay ID mẫu bằng `id` từ `GET /api/documents`):
 
 ```json
 {
-  "document_id": "e43d9bac9095",
+  "document_id": "0123456789ab",
   "question": "Tài liệu này có những chương chính nào?",
   "mode": "auto",
   "lexical_weight": 0.8
