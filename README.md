@@ -1,10 +1,14 @@
 # Local Document AI
 
-Chat với PDF trên máy cá nhân bằng React, FastAPI, ChromaDB và Qwen2.5 qua Ollama. Ứng dụng trả lời câu hỏi từ tài liệu, hiển thị trang nguồn và chọn cách xử lý phù hợp với câu hỏi về mục lục hoặc toàn bộ tài liệu.
+Ứng dụng RAG chạy cục bộ để hỏi đáp PDF bằng React, FastAPI, ChromaDB và Qwen2.5 qua Ollama. Dự án giải quyết ba nhu cầu khác nhau: tìm bằng chứng cho câu hỏi cụ thể, liệt kê đầy đủ cấu trúc tài liệu và tóm tắt tài liệu dài theo từng chương.
 
 ![Minh họa giao diện với tài liệu mẫu](assets/ui-preview.svg)
 
 ![Sơ đồ kiến trúc Local Document AI](assets/architecture.svg)
+
+## Điểm kỹ thuật
+
+Pipeline nạp PDF dùng PyMuPDF để lấy văn bản và mục lục, tạo embedding bằng `intfloat/multilingual-e5-small`, rồi lưu vào ChromaDB. Truy vấn nội dung kết hợp semantic search với BM25 bằng weighted RRF. Router chuyển câu hỏi về mục lục sang metadata PDF và câu hỏi tóm tắt toàn tài liệu sang bước tóm tắt từng chương có cache SQLite. Qwen2.5 3B chỉ nhận ngữ cảnh phù hợp với từng loại câu hỏi; ứng dụng hiển thị nguồn và số trang để người dùng kiểm tra.
 
 ## Tính năng
 
@@ -94,18 +98,4 @@ Tests tự động kiểm tra API, router, citation và cache bằng mock; chún
 
 ## Giấy phép
 
-Repo hiện chưa có file `LICENSE`. Chủ repo có thể chọn và thêm giấy phép phù hợp nếu muốn người khác sử dụng hoặc đóng góp. Không đưa PDF cá nhân hoặc lịch sử chat vào commit.
-
-## Cập nhật repo trên GitHub
-
-Repo đã có remote `origin` là [duonggialai/LocalDocumentAI](https://github.com/duonggialai/LocalDocumentAI) và nhánh chính `main`. Sau khi sửa mã nguồn, chạy ở thư mục gốc:
-
-```powershell
-git status --short
-git add README.md backend/README.md frontend/README.md
-git diff --cached --name-only
-git commit -m "Update documentation"
-git push origin main
-```
-
-Ví dụ trên chỉ stage ba README; nếu sửa file khác, thêm đúng file đó vào lệnh `git add`. Trước khi commit, xác nhận không có nội dung `data/` ngoài `.gitkeep`, `.venv/`, `node_modules/`, `.env` hay PDF riêng.
+Repo hiện chưa có file `LICENSE`. Chủ repo có thể chọn và thêm giấy phép phù hợp nếu muốn người khác sử dụng hoặc đóng góp.
