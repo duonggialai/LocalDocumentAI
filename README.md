@@ -1,41 +1,41 @@
 # Local Document AI
 
-Ứng dụng RAG chạy cục bộ để hỏi đáp PDF bằng React, FastAPI, ChromaDB và Qwen2.5 qua Ollama. Dự án giải quyết ba nhu cầu khác nhau: tìm bằng chứng cho câu hỏi cụ thể, liệt kê đầy đủ cấu trúc tài liệu và tóm tắt tài liệu dài theo từng chương.
+A local RAG application for asking questions about PDFs, built with React, FastAPI, ChromaDB, and Qwen2.5 through Ollama. It handles three distinct needs: finding evidence for specific questions, listing a document's full structure, and summarizing long documents by chapter.
 
-![Minh họa giao diện với tài liệu mẫu](assets/ui-preview.svg)
+![Interface preview with a sample document](assets/ui-preview.svg)
 
-![Sơ đồ kiến trúc Local Document AI](assets/architecture.svg)
+![Local Document AI architecture](assets/architecture.svg)
 
-## Điểm kỹ thuật
+## Technical highlights
 
-Pipeline nạp PDF dùng PyMuPDF để lấy văn bản và mục lục, tạo embedding bằng `intfloat/multilingual-e5-small`, rồi lưu vào ChromaDB. Truy vấn nội dung kết hợp semantic search với BM25 bằng weighted RRF. Router chuyển câu hỏi về mục lục sang metadata PDF và câu hỏi tóm tắt toàn tài liệu sang bước tóm tắt từng chương có cache SQLite. Qwen2.5 3B chỉ nhận ngữ cảnh phù hợp với từng loại câu hỏi; ứng dụng hiển thị nguồn và số trang để người dùng kiểm tra.
+The PDF ingestion pipeline uses PyMuPDF to extract text and outlines, generates embeddings with `intfloat/multilingual-e5-small`, and stores them in ChromaDB. Content queries combine semantic search and BM25 with weighted reciprocal rank fusion (RRF). A query router sends outline questions to PDF metadata and whole-document summary requests to a chapter-by-chapter summarization pipeline with a SQLite cache. Qwen2.5 3B receives context selected for the question type, and the application shows source documents and page numbers for review.
 
-## Tính năng
+## Features
 
-- Upload PDF có lớp văn bản, tối đa **40 MiB/tệp**; lập chỉ mục nền.
-- Hỏi nội dung cụ thể bằng hybrid RAG: E5 + BM25 + weighted RRF, chọn tối đa 8 đoạn cho Qwen (`temperature=0.2`).
-- Hỏi chương/mục lục từ bookmark PDF hoặc heading suy ra; trả danh sách theo trang, không bị giới hạn 8 đoạn.
-- Tóm tắt toàn tài liệu theo từng chương; cache tóm tắt chương trong SQLite để các lần sau nhanh hơn.
-- Chọn Tự động, Theo tài liệu, Tài liệu + AI, hoặc Kiến thức AI. Phần kiến thức AI bổ sung được tách khỏi nội dung PDF.
-- Xem nguồn trích dẫn theo tên PDF và trang; lưu lịch sử chat trên máy.
+- Upload text-based PDFs up to **40 MiB per file** and index them in the background.
+- Answer specific questions with hybrid RAG: E5 + BM25 + weighted RRF, selecting up to 8 chunks for Qwen (`temperature=0.2`).
+- List chapters and sections from PDF bookmarks or inferred headings, with page numbers and without an 8-chunk limit.
+- Summarize long documents by chapter and cache chapter summaries in SQLite.
+- Choose Auto, Document Only, Document + AI, or AI Knowledge. Additional AI knowledge is kept separate from PDF content.
+- Review citations by PDF name and page; keep chat history locally.
 
-## Yêu cầu
+## Requirements
 
-- Windows và PowerShell (các lệnh bên dưới dành cho Windows).
-- Python 3.11+ với `py` hoặc `python` trong PATH; Node.js 20.19+ hoặc 22.12+ và npm.
-- [Ollama](https://ollama.com/download) chạy cục bộ với model `qwen2.5:3b`.
-- Dung lượng đĩa/RAM đủ cho model E5, Ollama và tài liệu. Lần chạy đầu tải model E5 từ Hugging Face; sau khi đã cache model, ứng dụng xử lý PDF và câu hỏi cục bộ.
+- Windows and PowerShell (the commands below target Windows).
+- Python 3.11+ with `py` or `python` on PATH; Node.js 20.19+ or 22.12+ and npm.
+- [Ollama](https://ollama.com/download) running locally with `qwen2.5:3b`.
+- Enough disk space and memory for the E5 model, Ollama, and your documents. The first run downloads E5 from Hugging Face; after it is cached, PDF processing and question answering run locally.
 
-## Cài và chạy
+## Quick start
 
-Clone repo và mở PowerShell ở thư mục gốc:
+Clone the repository and open PowerShell in its root directory:
 
 ```powershell
 git clone https://github.com/duonggialai/LocalDocumentAI.git
 cd LocalDocumentAI
 ```
 
-Tải Qwen một lần:
+Download Qwen once:
 
 ```powershell
 ollama pull qwen2.5:3b
@@ -50,7 +50,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
 ```
 
-Terminal 2 — frontend (bắt đầu lại từ thư mục gốc của repo):
+Terminal 2 — frontend (start again from the repository root):
 
 ```powershell
 cd frontend
@@ -58,44 +58,44 @@ npm ci
 npm run dev
 ```
 
-Mở [http://127.0.0.1:5173](http://127.0.0.1:5173). FastAPI có trang thử API tại [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Giữ hai terminal chạy; Ollama cũng cần đang hoạt động. `npm ci` dùng `package-lock.json` được commit trong repo.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). FastAPI's interactive API documentation is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Keep both terminals running, along with Ollama. `npm ci` uses the committed `package-lock.json`.
 
-## Cách dùng
+## Usage
 
-Chọn hoặc tải PDF ở thanh bên, chờ thông báo chuẩn bị xong, rồi hỏi: “Chương 3 trình bày gì?”, “Tài liệu này có những chương chính nào?” hoặc “Tóm tắt toàn bộ tài liệu”. Mở phần nguồn để xem đoạn được dùng và trang PDF. Nếu chỉ muốn hỏi kiến thức chung, chọn “Kiến thức AI”; chế độ này không cần chọn PDF.
+Select or upload a PDF in the sidebar, wait for indexing to finish, and ask questions such as “What does chapter 3 cover?”, “What are the main chapters in this document?”, or “Summarize the entire document.” Open the sources to inspect the retrieved text and PDF pages. For general questions without a PDF, select AI Knowledge.
 
-| Câu hỏi | Cách xử lý |
+| Question type | Processing path |
 |---|---|
-| Nội dung cụ thể trong PDF | Hybrid RAG → tối đa 8 chunks → Qwen và nguồn PDF. |
-| Chương/mục lục/cấu trúc | Đọc outline PDF, trả toàn bộ mục tương ứng. |
-| Tóm tắt toàn tài liệu | Tóm tắt theo chương khi cần → cache SQLite → Qwen tổng hợp. |
-| Kiến thức AI | Qwen trực tiếp, không dùng nguồn PDF. |
+| Specific PDF content | Hybrid RAG → up to 8 chunks → Qwen with PDF sources. |
+| Chapters, outline, or structure | Read the PDF outline and return all matching entries. |
+| Whole-document summary | Summarize chapters as needed → cache in SQLite → synthesize with Qwen. |
+| General AI knowledge | Ask Qwen directly without PDF sources. |
 
-Router dựa trên các mẫu câu đã định nghĩa trong code; câu hỏi diễn đạt khác có thể được đưa về RAG thông thường. Citation kiểm tra số nguồn có tồn tại trong ngữ cảnh, chưa xác minh rằng từng nhận định thực sự được trang PDF hỗ trợ. Tóm tắt chương dùng mẫu văn bản giới hạn theo trang, vì vậy hãy đối chiếu PDF khi cần độ chính xác cao.
+The router relies on question patterns defined in code; differently phrased questions may fall back to ordinary RAG. Citation validation checks that a source ID exists in the supplied context, but does not verify that each claim is supported by the cited page. Chapter summaries use bounded text samples from pages, so check the original PDF when accuracy matters.
 
-## Cấu trúc repo
+## Repository layout
 
 ```text
-backend/   FastAPI, xử lý PDF, retrieval, chat, tests
-frontend/  React, Vite, giao diện và package-lock.json
-assets/    Hình minh họa dùng trong README
-data/      Dữ liệu chạy cục bộ, được Git bỏ qua
+backend/   FastAPI, PDF processing, retrieval, chat, tests
+frontend/  React, Vite, UI, and package-lock.json
+assets/    README illustrations
+data/      Local runtime data, ignored by Git
 ```
 
-[Hướng dẫn backend](backend/README.md) ghi API, biến môi trường và test. [Hướng dẫn frontend](frontend/README.md) ghi cách build, proxy và các tình huống lỗi thường gặp.
+See the [backend guide](backend/README.md) for the API, environment variables, and tests, and the [frontend guide](frontend/README.md) for build steps, the proxy, and troubleshooting.
 
-## Kiểm thử
+## Testing
 
-Trong `backend/` chạy `.\.venv\Scripts\python.exe -m pytest tests -q`. Trong `frontend/` chạy `npm run build`.
+From `backend/`, run `.\.venv\Scripts\python.exe -m pytest tests -q`. From `frontend/`, run `npm run build`.
 
-Tests tự động kiểm tra API, router, citation và cache bằng mock; chúng không đo độ đúng của câu trả lời trên PDF thực hoặc chất lượng của Qwen. Nên thử câu hỏi trên tài liệu riêng trước khi dùng kết quả.
+Automated tests cover the API, router, citations, and cache using mocks. They do not measure answer accuracy on real PDFs or Qwen's answer quality. Evaluate answers against your own documents before relying on them.
 
-## Dữ liệu, quyền riêng tư và giới hạn
+## Data, privacy, and limitations
 
-`data/raw/` chứa PDF, `data/chroma_e5_small/` chứa vector index, `data/chat_history.sqlite3` chứa lịch sử và tóm tắt chương. `.gitignore` bỏ qua nội dung `data/` (trừ `.gitkeep`), môi trường `.venv`, `node_modules`, build output và file `.env`. Kiểm tra danh sách file đã stage bằng `git diff --cached --name-only` trước mỗi commit.
+`data/raw/` stores PDFs, `data/chroma_e5_small/` stores the vector index, and `data/chat_history.sqlite3` stores chat history and chapter summaries. `.gitignore` excludes the contents of `data/` (except `.gitkeep`), `.venv`, `node_modules`, build output, and `.env` files. Review staged files with `git diff --cached --name-only` before committing.
 
-Ứng dụng dành cho **một người dùng trên máy cá nhân** và bind ở `127.0.0.1`; chưa có tài khoản/HTTPS. Chỉ hỗ trợ PDF có text; PDF scan, bảng/hình phức tạp chưa được OCR/xử lý đầy đủ. Job index nằm trong bộ nhớ nên có thể mất nếu backend tắt giữa chừng; tải lại PDF để làm lại. Chat chưa dùng lịch sử làm ngữ cảnh đa lượt.
+This is a **single-user, local** application bound to `127.0.0.1`; it has no accounts or HTTPS. It supports text-based PDFs; scanned PDFs and complex tables or figures are not fully handled because OCR is not implemented. Indexing jobs live in memory and may be lost if the backend stops; upload the PDF again to retry. Chat history is stored but is not used as conversational context for follow-up questions.
 
-## Giấy phép
+## License
 
-Repo hiện chưa có file `LICENSE`. Chủ repo có thể chọn và thêm giấy phép phù hợp nếu muốn người khác sử dụng hoặc đóng góp.
+This repository does not currently include a `LICENSE` file. The owner can add an appropriate license if they want others to use or contribute to the project.
